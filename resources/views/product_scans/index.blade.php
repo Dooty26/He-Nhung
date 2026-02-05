@@ -101,7 +101,7 @@
                             <span class="text-2xl font-bold text-gray-500">Đơn hàng #{{ $order->id }}</span>
                         </div>
                         <div class="text-right">
-                            <p class="text-sm text-gray-500">Tổng tiền</p>
+                            <p class="text-sm text-gray-500 ">Tổng tiền</p>
                             <p class="text-2xl font-bold text-green-600">
                                 {{ number_format($order->total_amount) }}đ
                             </p>
@@ -125,7 +125,7 @@
                             <div class="col-span-2 text-right">Thành tiền</div>
                         </div>
                         @foreach($order->orderItems as $item)
-                            <div class="grid grid-cols-12 items-center py-2 px-3 bg-white border-b last:border-b-0">
+                            <div class="grid grid-cols-12 items-center py-2 px-3 bg-white border-b border-gray-100 last:border-b-0">
                                 <div class="col-span-6">
                                     <p class="font-semibold text-gray-800">{{ $item->product->name }}</p>
                                     <p class="text-xs text-gray-500 mt-1">Mã: {{ $item->product->barcode }}</p>
@@ -168,9 +168,9 @@
             </div>
         </div>
         <div class="px-6 py-4">
-            <div id="modalOrderTotal" class="text-right text-lg font-semibold text-green-600 mb-3"></div>
-            <div id="orderDetailContent" class="max-h-[60vh] overflow-y-auto space-y-2"></div>
-        </div>
+                <div id="orderDetailContent" class="max-h-[60vh] overflow-y-auto space-y-2"></div>
+                <div id="modalOrderTotal" class="text-right text-lg text-green-600 mt-3 mr-6"></div>
+            </div>
     </div>
 </div>
 @endsection
@@ -223,7 +223,7 @@ async function fetchNewOrders() {
 // Tạo HTML cho đơn hàng
 function createOrderHtml(order) {
     const itemsHtml = order.items.map(item => `
-        <div class="grid grid-cols-12 items-center py-2 px-3 bg-white border-b last:border-b-0">
+        <div class="grid grid-cols-12 items-center py-2 px-3 bg-white border-b border-gray-100 last:border-b-0">
             <div class="col-span-6">
                 <p class="font-semibold text-gray-800">${item.product_name}</p>
                 <p class="text-xs text-gray-500 mt-1">Mã: ${item.barcode}</p>
@@ -325,7 +325,8 @@ function openOrderModal(orderItem) {
         modalOrderTimeEl.textContent = timeSpan ? timeSpan.textContent.trim() : '';
     }
     if (modalOrderTotalEl) {
-        modalOrderTotalEl.textContent = totalEl ? totalEl.textContent.trim() : '';
+        const amountText = totalEl ? totalEl.textContent.trim() : '';
+        modalOrderTotalEl.innerHTML = amountText ? '<span class="font-semibold">Tổng tiền:</span> <span class="text-2xl font-bold ml-2">' + amountText + '</span>' : '';
     }
     if (modalContentEl && details) {
         // Chỉ lấy phần bảng sản phẩm (bỏ dòng thời gian vì đã hiển thị phía trên)

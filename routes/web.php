@@ -7,7 +7,7 @@ use App\Http\Controllers\ProductController;
 use App\Models\Product;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('products.index');
 });
 
 Route::get('/history', [ProductScanController::class, 'index'])->name('product_scans.index');
@@ -24,5 +24,12 @@ Route::get('/api/orders/latest', [OrderController::class, 'latest']);
 
 // Tải file hóa đơn txt cho một đơn hàng
 Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])->name('orders.invoice');
+// hien thi hoa don
+Route::get('/orders/{order}', [OrderController::class, 'show'])
+     ->name('orders.show');
 
+Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])
+     ->name('orders.invoice');
 
+Route::get('/orders/{order}', [OrderController::class, 'show'])
+     ->name('orders.show');

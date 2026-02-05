@@ -158,14 +158,27 @@ class OrderController extends Controller
     }
 
     // Vẫn giữ endpoint tải hóa đơn về nếu cần
-    public function invoice(Order $order)
-    {
-        $content  = $this->buildInvoiceText($order);
-        $fileName = 'invoice_order_' . $order->id . '.txt';
+    // public function invoice(Order $order)
+    // {
+    //     $content  = $this->buildInvoiceText($order);
+    //     $fileName = 'invoice_order_' . $order->id . '.txt';
 
-        return response($content, 200, [
-            'Content-Type'        => 'text/plain; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
-        ]);
-    }
+    //     return response($content, 200, [
+    //         'Content-Type'        => 'text/plain; charset=UTF-8',
+    //         'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+    //     ]);
+    // }
+    public function show(Order $order)
+{
+    $order->load('orderItems.product');
+    return view('orders.show', compact('order'));
+}
+
+public function invoice(Order $order)
+{
+    $order->load('orderItems.product');
+
+    return view('orders.invoice', compact('order'));
+}
+
 }
