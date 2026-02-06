@@ -105,11 +105,10 @@
                             <p class="text-2xl font-bold text-green-600">
                                 {{ number_format($order->total_amount) }}đ
                             </p>
-                            <button type="button"
-                                    class="mt-2 bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 view-details-btn"
-                                    data-order-id="{{ $order->id }}">
-                                Xem chi tiết
-                            </button>
+                            <a href="{{ route('orders.invoice', $order->id) }}"
+   class="mt-2 inline-block bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+    Xem chi tiết
+</a>
                         </div>
                     </div>
 
@@ -243,11 +242,11 @@ function createOrderHtml(order) {
                 <div class="text-right">
                     <p class="text-sm text-gray-500">Tổng tiền</p>
                     <p class="text-2xl font-bold text-green-600">${formatNumber(order.total_amount)}đ</p>
-                    <button type="button"
-                            class="mt-2 bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 view-details-btn"
-                            data-order-id="${order.id}">
-                        Xem chi tiết
-                    </button>
+                    <a href="/orders/${order.id}/invoice"
+   class="mt-2 inline-block bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">
+    Xem chi tiết
+</a>
+    
                 </div>
             </div>
             <div class="order-details space-y-2 mt-3 hidden">
@@ -352,6 +351,10 @@ function closeOrderModal() {
 document.addEventListener('click', function (event) {
     const button = event.target.closest('.view-details-btn');
     if (!button) return;
+
+    // Prevent any default navigation or other click handlers on parent elements
+    event.preventDefault();
+    event.stopPropagation();
 
     const orderItem = button.closest('.order-item');
     if (!orderItem) return;
